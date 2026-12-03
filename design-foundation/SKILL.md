@@ -9,7 +9,7 @@ description: 画面を持つプロダクト（Web、iOS、Android）のデザイ
 ## 手順
 
 1. [references/GUIDE.md](references/GUIDE.md) を読み、設定ファイルを確認・初期化する（[references/config.md](references/config.md)）。
-2. 入力を読む。base の有無で入力が変わる（config.md の表）。既存の `docs/D2/UI_GUIDELINES.md` があれば読む。
+2. 入力を読む：`inputs` の要件・概要の文書（config.md）、既存の `docs/D2/UI_GUIDELINES.md`。
 3. 次を読む。
    - [references/interview.md](references/interview.md)：インタビューの進め方
    - [references/question-bank.md](references/question-bank.md)：質問の観点
@@ -30,7 +30,6 @@ description: 画面を持つプロダクト（Web、iOS、Android）のデザイ
 
 ## 制約
 
-- provider が base のときは、UI_GUIDELINES.md を書かない。成果を `docs/work/design/proposals/foundation.md` に書き、反映をユーザーに依頼する（config.md）。
 - ペルソナの属性を推測で埋めない。不明な属性は「未決」と書く。
 - 上流の文書（要件、概要、一次ドキュメント）と矛盾する決定をした場合や、上流の未決事項を決めた場合は、文書末尾の「上流への反映」節に列挙し、ユーザーに報告する。上流の文書は承認なしに編集しない。
 

@@ -4,7 +4,7 @@
 使い方:
     python3 ui_diff.py [--root .] [--impl http://localhost:3000] [--vp ios,desktop] [--screens SCR-1] [--out <path>]
 
-設定（docs/skills.config.json の design.conformance）:
+設定（docs/design.config.json の conformance）:
     impl_base_url : 実装の URL（--impl で上書き）
     routes        : {"SCR-1": "/", "SCR-2": "/orders/demo"}
     state_param   : 実装で状態を切り替えるクエリ名（null なら default だけ照合）
@@ -92,18 +92,18 @@ def main():
         sys.exit("ERROR: playwright がありません。pip install playwright && python -m playwright install chromium")
 
     cfg, _ = load_config(args.root)
-    conf = cfg["design"]["conformance"]
+    conf = cfg["conformance"]
     impl = (args.impl or conf.get("impl_base_url") or "").rstrip("/")
     if not impl:
-        sys.exit("ERROR: 実装の URL がありません（--impl か design.conformance.impl_base_url）")
+        sys.exit("ERROR: 実装の URL がありません（--impl か conformance.impl_base_url）")
     routes = conf.get("routes") or {}
     if not routes:
-        sys.exit("ERROR: design.conformance.routes に SCR-N → 実装のパスを書いてください")
+        sys.exit("ERROR: conformance.routes に SCR-N → 実装のパスを書いてください")
     manifest = read_manifest(args.root, cfg)
     if manifest is None:
         sys.exit("ERROR: manifest.js がありません。先に mock_index.py を実行してください。")
     mscreens = {s["id"]: s for s in manifest["screens"]}
-    vps = cfg["design"]["viewports"]
+    vps = cfg["viewports"]
     names = args.vp.split(",") if args.vp else list(vps)
     only = set(args.screens.split(",")) if args.screens else None
     sp = conf.get("state_param")

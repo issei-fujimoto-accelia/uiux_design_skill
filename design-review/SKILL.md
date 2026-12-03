@@ -33,7 +33,7 @@ python3 ../design-visual/scripts/tokens.py contrast --root <プロジェクト>
 
 [references/self-check.md](references/self-check.md) の手順で、ラウンドを重ねて改善する。
 
-- 対象は、モック（既定）または実装（引数で `self-check impl`）。実装の場合は、`design.conformance.impl_base_url` の画面を撮影する。
+- 対象は、モック（既定）または実装（引数で `self-check impl`）。実装の場合は、`docs/design.config.json` の `conformance.impl_base_url` の画面を撮影する。
 - 独立採点は毎ラウンド必須。作成した文脈を持たないサブエージェント（または新しいセッション）に任せる。
 - 改善でモックや文書を直す場合は、design-revise の `references/change-types.md` の種類と手順に従う。
 - 記録は `docs/work/design/rounds/NN/review.md`。
@@ -46,8 +46,8 @@ python3 ../design-visual/scripts/tokens.py contrast --root <プロジェクト>
 python3 scripts/ui_diff.py --root <プロジェクト>
 ```
 
-- 実行前に、実装が起動していること、`design.conformance.routes` が UX_STRUCTURE.md の実装ルートと一致していることを確認する。
-- レポート（`docs/work/design/conformance/YYYY-MM-DD.md`）の件数と、Issue 化を推奨する差の一覧を会話に返す。
+- 実行前に、実装が起動していること、`docs/design.config.json` の `conformance.routes` が各画面の詳細設計の「実装ルート」と一致していることを確認する。
+- レポート（`docs/work/design/conformance/YYYY-MM-DD.md`）の件数と、作業にすることを推奨する差の一覧を会話に返す。
 
 ## 完了条件
 

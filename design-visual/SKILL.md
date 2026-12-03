@@ -40,7 +40,6 @@ description: 画面を持つプロダクトの色、文字、余白、角丸、�
 
 ## 制約
 
-- provider が base のときは、UI_GUIDELINES.md に書かない。6〜9節の内容を `docs/work/design/proposals/visual.md` に提案として書く。`design-tokens.json` は design が書いてよい。
 - トークンの値を文書の本文に書き写さない。文書にはトークン名と理由だけを書く。
 
 ## 完了条件

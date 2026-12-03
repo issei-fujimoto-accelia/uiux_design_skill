@@ -44,7 +44,7 @@ PLAIN_NS = {"duration": "duration", "z": "z"}
 
 
 def load_config_path(root: str, key: str, default: str) -> str:
-    cfg = os.path.join(root, "docs/skills.config.json")
+    cfg = os.path.join(root, "docs/design.config.json")
     if os.path.exists(cfg):
         try:
             with open(cfg, encoding="utf-8") as f:

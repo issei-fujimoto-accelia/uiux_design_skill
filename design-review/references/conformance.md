@@ -1,6 +1,6 @@
 # モックと実装の照合
 
-承認済みのモックを正として、実装との差を機械的に検出する。規則の全体は `../../design-foundation/references/CONTRACT.md` の4〜5章。
+承認済みのモックを正として、実装との差を機械的に検出する。`data-ui` と実装で守ってほしいことは `../../design-foundation/references/OUTPUTS.md` の3〜4章。
 
 ## 実装側に必要なこと
 
@@ -12,7 +12,7 @@
 
 ## 設定
 
-`docs/skills.config.json` の `design.conformance` に書く。
+`docs/design.config.json` の `conformance` に書く。
 
 ```json
 "conformance": {
@@ -44,7 +44,7 @@ python3 scripts/ui_diff.py --root <プロジェクト> [--vp ios,desktop] [--scr
 | 取得失敗 | 実装の画面を開けない | ルート、サーバーの起動、固定データを確認する |
 
 - どちらを直すかはユーザーが決める。レポートには候補だけを書く。
-- 直すべき差は Issue にする（base を併用している場合は base の Issue の手順に従う）。
+- 直すべき差は、プロジェクトの作業の起票の手順に従って作業にする。
 - 意図的な差は `docs/work/design/waivers.md` に表で書く。先頭列の `data-ui` の ID は、照合で「例外」として分けて報告される。
 
 ```markdown

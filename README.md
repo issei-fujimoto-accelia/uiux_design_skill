@@ -1,7 +1,8 @@
 # uiux_design_skill
 
 画面を持つプロダクト（Web、iOS、Android）のデザインを、理由の付いた文書と HTML モックとして作るスキル群。
-単独で使えるほか、base_skill（Issue 駆動の開発フロー）と組み合わせても使える。組み合わせ方は [CONTRACT.md](design-foundation/references/CONTRACT.md) に定める。
+このスキル群の責務は、画面に関する文書（画面要件、画面設計、モック）を作ることだけで、他のスキルや開発の仕組みを前提にしない。
+出力の仕様（ファイル、ID、`data-ui`）は [OUTPUTS.md](design-foundation/references/OUTPUTS.md) に定める。要件管理や ID 管理の仕組みに取り込む場合は、取り込む側がこれを参照する。
 
 変更履歴は `release-notes/` を参照（最新：[v0.1.0](release-notes/v0.1.0.md)）。
 
@@ -29,7 +30,7 @@ npx skills add issei-fujimoto-accelia/uiux_design_skill -a claude-code
 ## 利用フロー
 
 ```shell
-（要件・概要の文書：base の docs/D2/REQUIREMENTS.md、または任意の要件文書）
+（入力：ユーザーが指定する要件・概要の文書。docs/design.config.json の inputs に記録する）
     ↓
 design-foundation   ペルソナとコンセプトを決める           → 人の確認①
     ↓
@@ -53,7 +54,7 @@ design-review conformance  モックと実装の差を検出する
 ## ディレクトリ構成（プロジェクト側）
 
 ```shell
-docs/skills.config.json     スキル群の設定（雛形：`design-foundation/assets/skills.config.json`）
+docs/design.config.json     設定（雛形：`design-foundation/assets/design.config.json`）
 docs/D2/
   UI_GUIDELINES.md          品質方針、ペルソナ、コンセプト、規則、共通部品（PSN / UI / CMP）
   UX_STRUCTURE.md           操作シナリオ、画面一覧、遷移、画面をまたぐ規則（FLW / SCR / UI）
@@ -65,7 +66,6 @@ docs/work/design/           記録（正ではない）
   planning/                 インタビューの作業状態
   approvals.md              人の確認の記録
   revisions/R-NN.md         モックの修正ラウンドの記録（R-NN/ に前後のスクリーンショット）
-  proposals/                provider が base のときの提案
   shots/                    スクリーンショット
   rounds/NN/review.md       self-check の記録
   conformance/              モックと実装の照合結果
@@ -96,16 +96,11 @@ python3 <skills>/design-mock/scripts/shoot.py --root . --out <後> --compare <�
 python3 -m http.server -d docs/D2/mock 8000                           # モックを開く
 ```
 
-## base_skill と組み合わせる
+## 他の仕組みとの関係
 
-設定ファイルの `packages` に `"base"` と `"design"` を並べ、`providers.ui_guidelines` を `"design"` にする。
-design は base のスキルを直接呼ばない。base 側で必要な対応（CONTRACT.md の写し、設定を読む ID 検査、UI 文書の provider の判定、実装時の data-ui の義務）は、base のリリースで行う。
-
-| 状況 | UI_GUIDELINES.md を作るもの | design が読む上流 |
-|---|---|---|
-| design だけ | design | ユーザーが指定した要件文書（由来は `外部:<パス>#<見出し>`） |
-| base だけ | base（簡易版） | ― |
-| 両方 | `providers.ui_guidelines` で選ぶ | `REQUIREMENTS.md` の FR / NFR、`PROJECT_OVERVIEW.md` の OV、`spec/` の C |
+- 入力の文書（要件・概要）は読むだけで、編集しない。入力の文書に ID があれば、名前を問わず由来として書く。
+- 出力した文書と ID を、要件管理や ID 管理の仕組みに取り込む場合は、取り込む側が [OUTPUTS.md](design-foundation/references/OUTPUTS.md) を参照して登録する。このスキル群は取り込む側を知らない。
+- 画面を実装するときに守ってほしいこと（`data-ui`、状態の表示、トークンの使用）は、OUTPUTS.md の4章と、プロジェクトの AGENTS.md に追記する雛形（[AGENTS.snippet.md](AGENTS.snippet.md)）にある。
 
 ## プロジェクトの AGENTS.md への追記
 

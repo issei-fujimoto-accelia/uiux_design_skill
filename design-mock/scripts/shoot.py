@@ -3,7 +3,7 @@
 
 使い方:
     python3 shoot.py [--root .] [--vp ios,desktop] [--theme light|dark] [--screens SCR-1,SCR-3] [--out <dir>]
-    python3 shoot.py --target impl [...]   # 実装を撮る（design.conformance の impl_base_url と routes を使う）
+    python3 shoot.py --target impl [...]   # 実装を撮る（design.config.json の conformance の impl_base_url と routes を使う）
     python3 shoot.py --out <後> --compare <前>   # 前の撮影と比べ、<後>/compare.html を作る
 
 - モックのディレクトリを自前で配信する（別にサーバーを立てなくてよい）
@@ -110,17 +110,17 @@ def main():
     manifest = read_manifest(args.root, cfg)
     if manifest is None:
         sys.exit("ERROR: manifest.js がありません。先に mock_index.py を実行してください。")
-    vps = cfg["design"]["viewports"]
+    vps = cfg["viewports"]
     names = args.vp.split(",") if args.vp else list(vps)
     only = set(args.screens.split(",")) if args.screens else None
     out = args.out or os.path.join(args.root, cfg["paths"]["design_work"], "shots", dt.date.today().isoformat())
     os.makedirs(out, exist_ok=True)
 
     states_of = {s["id"]: s["states"] for s in manifest["screens"]}
-    conf = cfg["design"]["conformance"]
+    conf = cfg["conformance"]
     if args.target == "impl":
         if not conf.get("impl_base_url") or not conf.get("routes"):
-            sys.exit("ERROR: design.conformance の impl_base_url と routes を設定してください")
+            sys.exit("ERROR: design.config.json の conformance の impl_base_url と routes を設定してください")
         sp = conf.get("state_param")
         targets = [(scr, route.lstrip("/"), states_of.get(scr, ["default"]) if sp else ["default"])
                    for scr, route in conf["routes"].items() if not only or scr in only]

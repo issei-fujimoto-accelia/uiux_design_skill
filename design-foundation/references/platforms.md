@@ -30,4 +30,4 @@
 | android | 412×915 | Pixel 7 |
 | desktop | 1440×900 | ノート PC |
 
-プロジェクトで変える場合は、`docs/skills.config.json` の `design.viewports` を更新する。
+プロジェクトで変える場合は、`docs/design.config.json` の `viewports` を更新する。

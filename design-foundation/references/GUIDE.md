@@ -5,8 +5,8 @@ design の各スキルが最初に読む文書。スキル群の全体像、プ�
 
 | 文書 | 内容 |
 |---|---|
-| [CONTRACT.md](CONTRACT.md) | base_skill など他のスキル群との取り決め（設定ファイル、配置、ID、`data-ui`、実装側の義務） |
-| [config.md](config.md) | 設定ファイル（`docs/skills.config.json`）の確認と初期化の手順 |
+| [OUTPUTS.md](OUTPUTS.md) | 出力の仕様（ファイル、ID、`data-ui`、実装で守ってほしいこと、設定ファイル） |
+| [config.md](config.md) | 設定ファイル（`docs/design.config.json`）の確認と初期化、入力の文書の扱い |
 | [id-rules.md](id-rules.md)、[writing.md](writing.md) | ID の規則、書き方 |
 | [principles.md](principles.md)、[platforms.md](platforms.md) | 判断の根拠となる原則、プラットフォームの慣習 |
 
@@ -27,9 +27,8 @@ design の各スキルが最初に読む文書。スキル群の全体像、プ�
 | 場所 | 内容 |
 |---|---|
 | `planning/<スキル名>-state.md` | インタビューの作業状態 |
-| `approvals.md` | 人の確認の記録（日付、工程、対象、結果、承認者） |
+| `approvals.md` | 人の確認の記録（日付、工程、対象、結果、承認者、承認した版） |
 | `revisions/R-NN.md`、`revisions/R-NN/` | モックの修正ラウンドの記録（指摘、種類、対応、影響範囲）と、前後のスクリーンショット |
-| `proposals/<工程>.md` | UI 文書を別のスキル群が作る場合の提案 |
 | `shots/YYYY-MM-DD/` | スクリーンショットと機械チェックの結果 |
 | `rounds/NN/review.md` | セルフチェックの採点 |
 | `conformance/YYYY-MM-DD.md` | モックと実装の照合結果 |

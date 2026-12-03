@@ -73,7 +73,7 @@ def main():
 
     manifest = {
         "generated": dt.datetime.now().isoformat(timespec="seconds"),
-        "viewports": cfg["design"]["viewports"],
+        "viewports": cfg["viewports"],
         "screens": screens(mdir),
         "components": "components.html",
     }

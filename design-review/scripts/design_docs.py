@@ -8,58 +8,51 @@ import os
 import re
 from dataclasses import dataclass, field
 
-CONFIG_PATH = "docs/skills.config.json"
+CONFIG_PATH = "docs/design.config.json"
 
+# 既定値。design-foundation の雛形（assets/design.config.json）があれば、そちらを読む
 DEFAULT_CONFIG = {
-    "contract": 1,
-    "packages": ["design"],
-    "providers": {"ui_guidelines": "design"},
     "paths": {
         "ui_guidelines": "docs/D2/UI_GUIDELINES.md",
         "ux_structure": "docs/D2/UX_STRUCTURE.md",
+        "screens": "docs/D2/screens/",
+        "components": "docs/D2/components/",
         "tokens": "docs/D2/design-tokens.json",
         "mock": "docs/D2/mock/",
         "design_work": "docs/work/design/",
     },
+    "inputs": [],
     "ids": {
-        "PSN": {"owner": ["docs/D2/UI_GUIDELINES.md"], "upstream": ["OV", "C"], "package": "design"},
-        "UI": {"owner": ["docs/D2/UI_GUIDELINES.md", "docs/D2/UX_STRUCTURE.md"],
-               "upstream": ["FR", "NFR", "OV", "C", "PSN"], "package": "design"},
-        "CMP": {"owner": ["docs/D2/UI_GUIDELINES.md"], "upstream": ["UI", "FR", "SCR"], "package": "design"},
-        "SCR": {"owner": ["docs/D2/UX_STRUCTURE.md"], "upstream": ["FR", "OV", "C", "FLW"], "package": "design"},
-        "FLW": {"owner": ["docs/D2/UX_STRUCTURE.md"], "upstream": ["FR", "OV", "C", "PSN"], "package": "design"},
+        "PSN": {"owner": ["docs/D2/UI_GUIDELINES.md"], "upstream": []},
+        "UI": {"owner": ["docs/D2/UI_GUIDELINES.md", "docs/D2/UX_STRUCTURE.md"], "upstream": ["PSN"]},
+        "CMP": {"owner": ["docs/D2/UI_GUIDELINES.md"], "upstream": ["UI", "SCR"]},
+        "SCR": {"owner": ["docs/D2/UX_STRUCTURE.md"], "upstream": ["FLW"]},
+        "FLW": {"owner": ["docs/D2/UX_STRUCTURE.md"], "upstream": ["PSN"]},
     },
-    "design": {
-        "viewports": {"ios": [390, 844], "android": [412, 915], "desktop": [1440, 900]},
-        "conformance": {"impl_base_url": None, "state_param": "state", "routes": {}},
-    },
+    "viewports": {"ios": [390, 844], "android": [412, 915], "desktop": [1440, 900]},
+    "conformance": {"impl_base_url": None, "state_param": "state", "routes": {}},
 }
-SUPPORTED_CONTRACT = {1}
-
-# 既定値は design-foundation の雛形から読む（雛形とスクリプトの既定値をずらさないため）
-_TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../design-foundation/assets/skills.config.json")
+_TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../design-foundation/assets/design.config.json")
 if os.path.exists(_TEMPLATE):
     with open(_TEMPLATE, encoding="utf-8") as _f:
         DEFAULT_CONFIG = json.load(_f)
 
-# 接頭辞-（領域-）番号。base の FR-T-7 も拾う。
+# 接頭辞-（領域-）番号。入力の文書の ID（例：REQ-T-7）も拾う。
 ANY_ID_RE = re.compile(r"(?<![A-Za-z0-9_-])([A-Z]{1,4}(?:-[A-Z]{1,6})?-\d+)(?![0-9A-Za-z-])")
 SPECIAL_UPSTREAM_RE = re.compile(r"(外部:|追加[：:])")
 RETIRED = "（廃止）"
 
 
 def load_config(root: str) -> tuple[dict, list[str]]:
-    """設定を既定値とマージして返す。警告の一覧も返す。"""
+    """設定を既定値とマージして返す。注記の一覧も返す。"""
     cfg = copy.deepcopy(DEFAULT_CONFIG)
-    warns = []
+    notes = []
     path = os.path.join(root, CONFIG_PATH)
     if not os.path.exists(path):
-        warns.append(f"{CONFIG_PATH} がないため既定値で検査します（design 単独）")
-        return cfg, warns
+        notes.append(f"{CONFIG_PATH} がないため既定値で検査します")
+        return cfg, notes
     with open(path, encoding="utf-8") as f:
         user = json.load(f)
-    if user.get("contract") not in SUPPORTED_CONTRACT:
-        warns.append(f"contract={user.get('contract')} は対応範囲外です（対応：{sorted(SUPPORTED_CONTRACT)}）")
     for k, v in user.items():
         if isinstance(v, dict) and isinstance(cfg.get(k), dict):
             for kk, vv in v.items():
@@ -69,15 +62,12 @@ def load_config(root: str) -> tuple[dict, list[str]]:
                     cfg[k][kk] = vv
         else:
             cfg[k] = v
-    return cfg, warns
+    return cfg, notes
 
 
 def design_prefixes(cfg: dict) -> dict:
-    """design が検査対象にする接頭辞 → 設定。provider が base なら UI を除く。"""
-    ids = {k: v for k, v in cfg["ids"].items() if v.get("package", "design") == "design"}
-    if cfg["providers"].get("ui_guidelines") != "design":
-        ids.pop("UI", None)
-    return ids
+    """design が所有する接頭辞 → 設定。"""
+    return dict(cfg["ids"])
 
 
 def prefix_of(id_: str) -> str:
@@ -85,9 +75,9 @@ def prefix_of(id_: str) -> str:
 
 
 def doc_files(root: str) -> list[str]:
-    """正の文書（spec/、docs/ のうち docs/work/ 以外）の Markdown。"""
+    """docs/ のうち docs/work/ 以外の Markdown。"""
     out = []
-    for pat in ("spec/**/*.md", "docs/**/*.md"):
+    for pat in ("docs/**/*.md",):
         for p in glob.glob(os.path.join(root, pat), recursive=True):
             rel = os.path.relpath(p, root).replace(os.sep, "/")
             if rel.startswith("docs/work/"):
@@ -167,9 +157,8 @@ def read_sections(path: str) -> tuple[str, dict[str, Section]]:
 
 
 def ref_files(root: str, cfg: dict) -> list[str]:
-    """参照を探すファイル：正の文書、Issue、モックの HTML/JS。"""
+    """参照を探すファイル：docs/ の文書（docs/work/ を除く）と、モックの HTML/JS。"""
     out = doc_files(root)
-    out += [os.path.relpath(p, root) for p in glob.glob(os.path.join(root, "issues/**/*.md"), recursive=True)]
     mock = cfg["paths"]["mock"].rstrip("/")
     for ext in ("html", "js"):
         for p in glob.glob(os.path.join(root, mock, f"**/*.{ext}"), recursive=True):

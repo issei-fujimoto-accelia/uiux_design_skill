@@ -436,10 +436,13 @@ def check_ids(root, cfg, rep: Report):
                 rep.add("ERROR", "所有文書外の定義", f"{id_} は {', '.join(owners)} で定義する", f"{d.file}:{d.line}")
             if d.retired:
                 continue
+            # 上流として認めるもの：設定の upstream にある design の接頭辞、design が所有しない ID（入力の文書の ID）、外部:、追加：
             up = set(prefixes[prefix_of(id_)]["upstream"])
             found = {prefix_of(m.group(1)) for m in ANY_ID_RE.finditer(d.text) if m.group(1) != id_}
-            if not (found & up) and not SPECIAL_UPSTREAM_RE.search(d.text):
-                rep.add("WARN", "由来なし", f"{id_}：上流（{', '.join(sorted(up))}、外部:、追加：）がない", f"{d.file}:{d.line}")
+            external = found - set(prefixes)
+            if not (found & up) and not external and not SPECIAL_UPSTREAM_RE.search(d.text):
+                allowed = "、".join(sorted(up) + ["入力の文書の ID", "外部:", "追加："])
+                rep.add("WARN", "由来なし", f"{id_}：上流（{allowed}）がない", f"{d.file}:{d.line}")
             if prefix_of(id_) in REASON_REQUIRED and d.kind == "table":
                 reason = next((v for k, v in d.cells.items() if "理由" in k), None)
                 if reason is None:

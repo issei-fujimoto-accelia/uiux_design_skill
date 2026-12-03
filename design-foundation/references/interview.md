@@ -37,8 +37,10 @@ Unknown: …
 ## 人の確認
 
 スキルが定める確認点では、文書の該当節（またはモック）を示し、承認を得る。
-承認は `docs/work/design/approvals.md` に1行で追記する。
+承認は `docs/work/design/approvals.md` に1行で追記する。版には、承認した時点のコミット（`git rev-parse --short HEAD`）を書く。git を使っていなければ「―」とする。
 
 ```
-| 2026-11-10 | design-foundation | UI_GUIDELINES.md 1〜5節 | 承認 | <承認者> | <メモ> |
+| 日付 | 工程 | 対象 | 結果 | 承認者 | 版 | メモ |
+|---|---|---|---|---|---|---|
+| 2026-11-10 | design-foundation | UI_GUIDELINES.md 1〜5節 | 承認 | <承認者> | 3f2a9c1 | <メモ> |
 ```

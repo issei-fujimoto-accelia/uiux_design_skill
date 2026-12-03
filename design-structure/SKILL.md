@@ -10,7 +10,7 @@ description: 画面を持つプロダクトの情報構造、操作シナリオ�
 
 1. `../design-foundation/references/GUIDE.md` を読み、設定ファイルを確認する（`../design-foundation/references/config.md`）。
 2. 入力を読む。
-   - base の有無に応じた入力（config.md の表）。要件の画面一覧と機能を特に見る。
+   - `inputs` の要件・概要の文書（config.md）。画面や機能に関わる記述を特に見る。
    - `docs/D2/UI_GUIDELINES.md`（ペルソナ `PSN-N`、全体の規則 `UI-N`）。未作成なら design-foundation を先に実行するよう提案して終える。
    - 既存の `docs/D2/UX_STRUCTURE.md`。
 3. 次を読む。
@@ -41,7 +41,6 @@ description: 画面を持つプロダクトの情報構造、操作シナリオ�
 
 ## 制約
 
-- provider が base のときは、`UI-N` を定義しない。配置と操作の規則は `docs/work/design/proposals/structure.md` に提案として書く。
 - 要件にない画面や機能を追加した場合は、由来に `追加：<理由>` と書き、文書末尾の「上流への反映」節に列挙してユーザーに報告する。
 
 ## 完了条件
